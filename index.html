@@ -1,30 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Full-Screen Scrollable Image</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Screen Image</title>
     <style>
         body, html {
             margin: 0;
             padding: 0;
             height: 100%;
-            overflow: auto; /* Allows scrolling */
+            overflow: hidden;
         }
-
-        .fullscreen-image {
-            width: 100%;
-            height: auto;
-            position: fixed; /* Fixed positioning to cover the viewport */
-            top: 0;
-            left: 0;
-            z-index: -1; /* Places the image behind content (if any) */
+        #fullscreen-image {
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            display: block;
         }
     </style>
 </head>
 <body>
-    <!-- Your content (if any) goes here -->
-    <h1>Scroll to see the full image</h1>
-
-    <!-- The image -->
-    <img src="public/images/hippiefred.png" alt="Full-screen image" class="fullscreen-image">
+    <img id="fullscreen-image" src="public/images/hippiefred.png" alt="Full screen image">
 </body>
 </html>
