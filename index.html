@@ -1,868 +1,948 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1970s Retro Type & Coffee Stain Font Studio</title>
+    <title>FRIEDRICH BOOMGAARDEN — Art as Positive Change</title>
+    <meta name="description" content="Friedrich Boomgaarden strives to make a positive impact on the world through his art. Transforming fears into opportunities.">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts for 1970s Blackletter, Heavy Display & Retro fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Pirata+One&family=Almendra+Display&family=Bungee&family=Rubik+Mono+One&family=Bowlby+One+SC&family=Chango&family=Chewy&family=Spicy+Rice&family=Special+Elite&family=Coustard:wght@900&family=Playfair+Display:ital,wght@1,900&family=Fraunces:ital,opsz,wght@1,9..144,900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-    <!-- FontAwesome / Lucide Icons via SVG -->
+
+    <!-- Google Fonts: Syne (Bold Expressive Display), Space Grotesk (Clean Brutalist Body), JetBrains Mono (Labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Syne"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        ink: '#111111',
+                        paper: '#FAF7F0',
+                        lime: '#D4FF00',
+                        cobalt: '#1D4ED8',
+                        vermilion: '#FF4500',
+                        magenta: '#FF2E93',
+                    },
+                    boxShadow: {
+                        'brutal': '6px 6px 0px 0px #111111',
+                        'brutal-lg': '10px 10px 0px 0px #111111',
+                        'brutal-lime': '6px 6px 0px 0px #D4FF00',
+                        'brutal-vermilion': '6px 6px 0px 0px #FF4500',
+                        'brutal-cobalt': '6px 6px 0px 0px #1D4ED8',
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap');
-        
+        /* Base Setup */
         body {
-            font-family: 'DM Sans', sans-serif;
-            background-color: #f7f1e5;
-            background-image: radial-gradient(#e6d8c0 1px, transparent 1px);
-            background-size: 20px 20px;
+            background-color: #FAF7F0;
+            color: #111111;
+            background-image: radial-gradient(#111111 0.8px, transparent 0.8px);
+            background-size: 28px 28px;
+            overflow-x: hidden;
         }
 
-        /* 1970s Color Variables */
-        :root {
-            --vintage-cream: #fbf6ee;
-            --burnt-orange: #d95a2b;
-            --harvest-gold: #e5a93b;
-            --espresso-brown: #361f14;
-            --dark-roast: #22120b;
-            --avocado-green: #596b43;
-            --terracotta: #b84a39;
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #FAF7F0; border-left: 2px solid #111; }
+        ::-webkit-scrollbar-thumb { background: #1D4ED8; border: 2px solid #111; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF4500; }
+
+        /* Kinetic Marquee */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 24s linear infinite;
+        }
+        .marquee-wrapper:hover .animate-marquee {
+            animation-play-state: paused;
         }
 
-        /* Custom paper grain texture */
-        .paper-texture {
-            background-color: #fbf6ee;
-            position: relative;
+        /* Floating Geo Shapes */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(6deg); }
         }
-        .paper-texture::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            opacity: 0.12;
+        .float-slow { animation: floatSlow 6s ease-in-out infinite; }
+
+        /* Neo-Brutalist Button Press */
+        .btn-brutal {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+        }
+        .btn-brutal:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px 0px #111111;
+        }
+        .btn-brutal:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px #111111;
+        }
+
+        /* Scatter Masonry Wall Cards + 3D Tilt */
+        .art-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            break-inside: avoid;
+        }
+        .art-card:hover {
+            z-index: 20;
+            box-shadow: 12px 12px 0px 0px #111111;
+        }
+
+        /* Lightbox Frame Styles */
+        .frame-none {
+            border: 4px solid #111111;
+            box-shadow: 10px 10px 0px #111111;
+            padding: 0;
+            background: transparent;
+        }
+        .frame-black {
+            border: 18px solid #111111;
+            padding: 16px;
+            background: #FAF7F0;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.45);
+        }
+        .frame-white {
+            border: 18px solid #FFFFFF;
+            padding: 18px;
+            background: #EFECE6;
+            box-shadow: 0 0 0 2px #111111, 0 25px 50px -12px rgba(0,0,0,0.35);
+        }
+        .frame-gold {
+            border: 18px solid #D4AF37;
+            padding: 14px;
+            background: #FFFDF7;
+            box-shadow: inset 0 0 0 4px #996515, 0 0 0 2px #111111, 0 25px 50px -12px rgba(0,0,0,0.4);
+        }
+        .frame-neon {
+            border: 12px solid #D4FF00;
+            padding: 12px;
+            background: #111111;
+            box-shadow: 0 0 0 3px #111111, 0 0 35px rgba(212, 255, 0, 0.75);
+        }
+
+        /* Canvas Spark Cursor Particles */
+        .spark {
+            position: fixed;
             pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            z-index: 9999;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: sparkFade 0.65s ease-out forwards;
+        }
+        @keyframes sparkFade {
+            0% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.1) translateY(-18px); }
         }
 
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+        /* Drawer Slide */
+        #studio-drawer {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        ::-webkit-scrollbar-track {
-            background: #f1e7d5;
+        #studio-drawer.closed {
+            transform: translateX(100%);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #bfa380;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #947754;
+        #studio-drawer.open {
+            transform: translateX(0);
         }
     </style>
 </head>
-<body class="min-h-screen text-[#22120b] flex flex-col">
+<body class="font-sans antialiased selection:bg-lime selection:text-ink">
 
-    <!-- Header / Navigation -->
-    <header class="border-b-4 border-[#22120b] bg-[#fbf6ee] p-4 md:px-8">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="flex items-center gap-3">
-                <span class="text-4xl">☕</span>
-                <div>
-                    <h1 class="text-2xl md:text-3xl font-black uppercase tracking-tight flex items-center gap-2">
-                        70<span class="text-[#d95a2b]">s</span> TYPE STUDIO
-                        <span class="text-xs bg-[#d95a2b] text-white px-2 py-0.5 rounded-full font-bold">COFFEE & INK EDITION</span>
-                    </h1>
-                    <p class="text-xs font-bold text-[#5c4333] tracking-widest uppercase">1970s Blackletter, Heavy Display & Coffee Stain Typography Maker</p>
+    <!-- ==================== FLOATING TOP NAV ==================== -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b-4 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <a href="#top" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-vermilion border-2 border-ink shadow-[3px_3px_0px_#111] flex items-center justify-center font-display font-extrabold text-paper text-lg group-hover:rotate-12 transition-transform">
+                    FB
                 </div>
-            </div>
-            <div class="flex items-center gap-2 text-xs font-semibold bg-[#eae0cc] border-2 border-[#22120b] px-3 py-1.5 rounded-md">
-                <span class="inline-block w-2.5 height w-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                <span>LibreOffice & TTF Web-Ready Specimen Engine</span>
+                <div class="leading-tight">
+                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight block">FRIEDRICH</span>
+                    <span class="font-mono text-[10px] tracking-[0.25em] uppercase text-ink/70 block -mt-1">Boomgaarden Studio</span>
+                </div>
+            </a>
+
+            <!-- Nav Links + Studio Loader Trigger -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <a href="#statement" class="hidden md:inline-block font-mono text-xs uppercase font-bold tracking-wider px-3 py-2 hover:bg-lime border-2 border-transparent hover:border-ink transition-all">
+                    Manifesto
+                </a>
+                <a href="#gallery" class="hidden md:inline-block font-mono text-xs uppercase font-bold tracking-wider px-3 py-2 hover:bg-lime border-2 border-transparent hover:border-ink transition-all">
+                    Gallery
+                </a>
+                <button id="open-drawer-btn" class="btn-brutal flex items-center gap-2 bg-lime text-ink font-mono text-xs font-bold uppercase tracking-wider px-4 py-2.5 border-2 border-ink shadow-[4px_4px_0px_#111]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                    </svg>
+                    <span>Load Art</span>
+                    <span id="art-count-badge" class="bg-ink text-lime px-1.5 py-0.5 text-[10px] rounded-sm">0</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="top" class="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-ink bg-paper">
+        <!-- Decorative Reactive Geometric Shapes -->
+        <div id="hero-shape-1" class="pointer-events-none hidden sm:block absolute top-12 right-12 w-32 h-32 bg-cobalt border-4 border-ink rounded-full shadow-brutal opacity-90 float-slow"></div>
+        <div id="hero-shape-2" class="pointer-events-none hidden sm:block absolute bottom-16 left-8 w-24 h-24 bg-lime border-4 border-ink rotate-12 shadow-brutal opacity-90"></div>
+        <div id="hero-shape-3" class="pointer-events-none hidden lg:block absolute top-40 left-1/4 w-12 h-12 bg-vermilion border-4 border-ink -rotate-12 shadow-[4px_4px_0px_#111]"></div>
 
-        <!-- Left Toolbar / Controls (5 columns) -->
-        <section class="lg:col-span-5 flex flex-col gap-5">
-            
-            <!-- Tab Navigation -->
-            <div class="bg-[#fbf6ee] border-3 border-[#22120b] p-1.5 rounded-xl flex gap-1 shadow-[4px_4px_0px_#22120b]">
-                <button onclick="switchTab('text')" id="tab-text" class="flex-1 py-2 text-xs font-black uppercase tracking-wider rounded-lg bg-[#22120b] text-[#fbf6ee] transition-all">
-                    ✏️ Text Designer
-                </button>
-                <button onclick="switchTab('specimen')" id="tab-specimen" class="flex-1 py-2 text-xs font-black uppercase tracking-wider rounded-lg text-[#22120b] hover:bg-[#eae0cc] transition-all">
-                    🔤 A–Z Specimen
-                </button>
-                <button onclick="switchTab('stains')" id="tab-stains" class="flex-1 py-2 text-xs font-black uppercase tracking-wider rounded-lg text-[#22120b] hover:bg-[#eae0cc] transition-all">
-                    ☕ Coffee Stains
-                </button>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <!-- Status Pill (Shows Auto-Fetch Status from f.boomgaarden.org) -->
+            <div class="inline-flex items-center gap-2.5 bg-paper border-2 border-ink shadow-[4px_4px_0px_#111] px-4 py-2 mb-8">
+                <span id="fetch-status-dot" class="w-3 h-3 rounded-full bg-vermilion border border-ink animate-pulse"></span>
+                <span id="fetch-status-text" class="font-mono text-xs font-bold uppercase tracking-wider">
+                    Connecting to f.boomgaarden.org...
+                </span>
             </div>
 
-            <!-- Main Control Panel -->
-            <div class="bg-[#fbf6ee] border-3 border-[#22120b] p-5 rounded-2xl shadow-[6px_6px_0px_#22120b] flex flex-col gap-4">
-                
-                <!-- Presets -->
-                <div>
-                    <label class="text-xs font-black uppercase tracking-wider text-[#5c4333] block mb-2">⚡ 1970s Style Presets</label>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button onclick="applyPreset('coffee')" class="p-2 border-2 border-[#22120b] rounded-lg bg-[#f0e4cf] hover:bg-[#d95a2b] hover:text-white text-xs font-bold text-left transition-all">
-                            ☕ Dark Roast Stain
-                        </button>
-                        <button onclick="applyPreset('groovy')" class="p-2 border-2 border-[#22120b] rounded-lg bg-[#f0e4cf] hover:bg-[#d95a2b] hover:text-white text-xs font-bold text-left transition-all">
-                            🕺 70s Psychedelic Groovy
-                        </button>
-                        <button onclick="applyPreset('blackletter')" class="p-2 border-2 border-[#22120b] rounded-lg bg-[#f0e4cf] hover:bg-[#d95a2b] hover:text-white text-xs font-bold text-left transition-all">
-                            📜 70s Gothic Blackletter
-                        </button>
-                        <button onclick="applyPreset('heavy-black')" class="p-2 border-2 border-[#22120b] rounded-lg bg-[#f0e4cf] hover:bg-[#d95a2b] hover:text-white text-xs font-bold text-left transition-all">
-                            🍩 Cooper-Style Heavy Black
-                        </button>
-                    </div>
-                </div>
+            <!-- Big Kinetic Hero Title -->
+            <h1 class="font-display font-extrabold text-5xl sm:text-7xl lg:text-8xl leading-[0.95] tracking-tight uppercase mb-8">
+                <span class="block">Art as a</span>
+                <span class="inline-block bg-lime border-4 border-ink px-4 py-1 shadow-brutal -rotate-1 my-2">Tool for</span>
+                <span class="block text-cobalt">Positive</span>
+                <span class="inline-block text-vermilion">Change.</span>
+            </h1>
 
-                <hr class="border-[#22120b]/20">
-
-                <!-- Text Input -->
-                <div id="control-text-group">
-                    <label class="text-xs font-black uppercase tracking-wider text-[#5c4333] block mb-1">Your Headline / Lettering</label>
-                    <textarea id="text-input" rows="2" class="w-full p-3 border-2 border-[#22120b] rounded-lg font-bold text-sm bg-white focus:ring-2 focus:ring-[#d95a2b] focus:outline-none" oninput="updateCanvas()">BREW STAIN</textarea>
-                </div>
-
-                <!-- Font Family Selection -->
-                <div>
-                    <label class="text-xs font-black uppercase tracking-wider text-[#5c4333] block mb-1">1970s Font Base</label>
-                    <select id="font-family" class="w-full p-2.5 border-2 border-[#22120b] rounded-lg font-bold text-sm bg-white" onchange="updateCanvas()">
-                        <optgroup label="70s Gothic & Blackletter Revival (TTF Styles)">
-                            <option value="UnifrakturMaguntia">UnifrakturMaguntia (Classic Gothic)</option>
-                            <option value="Pirata One" selected>Pirata One (Sharp 1970s Blackletter)</option>
-                            <option value="Almendra Display">Almendra Display (Editorial Gothic)</option>
-                        </optgroup>
-                        <optgroup label="70s Heavy 'Black' & Groovy Display">
-                            <option value="Fraunces">Fraunces 900 Black (Cooper/Windsor style)</option>
-                            <option value="Spicy Rice">Spicy Rice (Psychedelic 70s Round)</option>
-                            <option value="Chewy">Chewy (70s Heavy Bubble)</option>
-                            <option value="Rubik Mono One">Rubik Mono One (Heavy Block)</option>
-                            <option value="Bowlby One SC">Bowlby One SC (Retro Stamped)</option>
-                            <option value="Bungee">Bungee (Heavy Industrial / Woodblock)</option>
-                            <option value="Coustard">Coustard Black (Vintage Slab Serif)</option>
-                        </optgroup>
-                    </select>
-                    <div class="mt-1 text-[10px] text-[#785438] italic">These mimic LibreOffice-compatible TrueType (.ttf) open fonts.</div>
-                </div>
-
-                <!-- Font Styling & Size -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="text-xs font-bold text-[#5c4333] block mb-1">Font Size (px)</label>
-                        <input type="range" id="font-size" min="30" max="140" value="85" class="w-full accent-[#d95a2b]" oninput="updateCanvas()">
-                    </div>
-                    <div>
-                        <label class="text-xs font-bold text-[#5c4333] block mb-1">Letter Spacing</label>
-                        <input type="range" id="letter-spacing" min="-10" max="25" value="2" class="w-full accent-[#d95a2b]" oninput="updateCanvas()">
-                    </div>
-                </div>
-
-                <!-- 70s Warping / Curves -->
-                <div>
-                    <label class="text-xs font-black uppercase tracking-wider text-[#5c4333] block mb-1">70s Type Warp / Curve</label>
-                    <select id="warp-effect" class="w-full p-2 border-2 border-[#22120b] rounded-lg text-xs font-bold bg-white" onchange="updateCanvas()">
-                        <option value="none">Flat / Standard</option>
-                        <option value="arch-up">Arch Up (Classic 70s Signboard)</option>
-                        <option value="arch-down">Arch Down</option>
-                        <option value="wave">Wave / S-Curve (Psychedelic)</option>
-                        <option value="bulge">Bulge / Lens effect</option>
-                    </select>
-                </div>
-
-                <!-- 3D / Extrusion & Layering -->
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="text-xs font-bold text-[#5c4333] block mb-1">3D Extrusion Depth</label>
-                        <input type="range" id="shadow-depth" min="0" max="30" value="8" class="w-full accent-[#d95a2b]" oninput="updateCanvas()">
-                    </div>
-                    <div>
-                        <label class="text-xs font-bold text-[#5c4333] block mb-1">3D Layer Angle (°)</label>
-                        <input type="range" id="shadow-angle" min="0" max="360" value="135" class="w-full accent-[#d95a2b]" oninput="updateCanvas()">
-                    </div>
-                </div>
-
-                <!-- Coffee Stain / Ink Controls -->
-                <div class="border-t border-[#22120b]/15 pt-3">
-                    <span class="text-xs font-black uppercase tracking-wider text-[#361f14] block mb-2">☕ Coffee Stain & Bleed Parameters</span>
-                    <div class="space-y-2">
-                        <div>
-                            <div class="flex justify-between text-xs font-bold text-[#5c4333]">
-                                <span>Porous Ink Bleed (Spread)</span>
-                                <span id="bleed-val">3</span>
-                            </div>
-                            <input type="range" id="bleed-intensity" min="0" max="12" value="3" class="w-full accent-[#d95a2b]" oninput="updateCanvas()">
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-xs font-bold text-[#5c4333]">
-                                <span>Coffee Mug Ring Marks</span>
-                                <span id="rings-val">2</span>
-                            </div>
-                            <input type="range" id="coffee-rings" min="0" max="5" value="2" class="w-full accent-[#d95a2b]" oninput="updateCanvas()">
-                        </div>
-                        <div>
-                            <div class="flex justify-between text-xs font-bold text-[#5c4333]">
-                                <span>Espresso Splatters & Drops</span>
-                                <span id="splatters-val">25</span>
-                            </div>
-                            <input type="range" id="coffee-splatters" min="0" max="60" value="25" class="w-full accent-[#d95a2b]" oninput="updateCanvas()">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Palette Selector -->
-                <div>
-                    <label class="text-xs font-black uppercase tracking-wider text-[#5c4333] block mb-1.5">Color Scheme</label>
-                    <div class="flex gap-2 flex-wrap">
-                        <button onclick="setPalette('#361f14', '#59321c', '#f5e6cf')" class="w-8 h-8 rounded-full border-2 border-[#22120b] bg-[#361f14] relative" title="Espresso Roast">
-                            <span class="absolute right-0 bottom-0 w-3 h-3 rounded-full bg-[#f5e6cf] border border-black"></span>
-                        </button>
-                        <button onclick="setPalette('#d95a2b', '#e5a93b', '#361f14')" class="w-8 h-8 rounded-full border-2 border-[#22120b] bg-[#d95a2b] relative" title="70s Sunset">
-                            <span class="absolute right-0 bottom-0 w-3 h-3 rounded-full bg-[#e5a93b] border border-black"></span>
-                        </button>
-                        <button onclick="setPalette('#596b43', '#d95a2b', '#f4ebd0')" class="w-8 h-8 rounded-full border-2 border-[#22120b] bg-[#596b43] relative" title="Avocado & Terracotta">
-                            <span class="absolute right-0 bottom-0 w-3 h-3 rounded-full bg-[#d95a2b] border border-black"></span>
-                        </button>
-                        <button onclick="setPalette('#22120b', '#b84a39', '#e5a93b')" class="w-8 h-8 rounded-full border-2 border-[#22120b] bg-[#22120b] relative" title="Dark Stain & Red">
-                            <span class="absolute right-0 bottom-0 w-3 h-3 rounded-full bg-[#b84a39] border border-black"></span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Background Style -->
-                <div>
-                    <label class="text-xs font-black uppercase tracking-wider text-[#5c4333] block mb-1.5">Canvas Canvas Background</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button onclick="setBg('paper')" id="bg-paper" class="p-1.5 border-2 border-[#22120b] rounded bg-[#fbf6ee] text-[10px] font-bold text-center">📜 Paper</button>
-                        <button onclick="setBg('coffee')" id="bg-coffee" class="p-1.5 border border-[#22120b]/30 rounded bg-[#e8dcc4] text-[10px] font-bold text-center">☕ Coffee</button>
-                        <button onclick="setBg('transparent')" id="bg-trans" class="p-1.5 border border-[#22120b]/30 rounded bg-white text-[10px] font-bold text-center">🏁 Trans</button>
-                    </div>
-                </div>
-
+            <!-- Hero Quote Card -->
+            <div class="max-w-3xl bg-ink text-paper border-4 border-ink shadow-brutal-lime p-6 sm:p-8 rotate-[0.5deg] mb-10">
+                <p class="font-mono text-xs uppercase tracking-[0.25em] text-lime mb-3">// The Guiding Question</p>
+                <blockquote class="font-display font-bold text-xl sm:text-3xl leading-tight">
+                    &ldquo;WHAT CAN I DO FOR THE WORLD, WHAT THE WORLD CAN&rsquo;T DO FOR ITSELF.&rdquo;
+                </blockquote>
             </div>
 
-            <!-- Download & Export Card -->
-            <div class="bg-[#22120b] text-[#fbf6ee] p-4 rounded-2xl border-3 border-[#22120b] shadow-[4px_4px_0px_#d95a2b] flex flex-col gap-3">
-                <h3 class="text-xs font-black tracking-widest uppercase text-[#e5a93b]">💾 Export & Use in LibreOffice / Graphic Tools</h3>
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="downloadCanvas('png')" class="bg-[#d95a2b] hover:bg-[#b84a39] text-[#fbf6ee] p-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
-                        📥 Download PNG
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#gallery" class="btn-brutal bg-vermilion text-paper font-mono text-sm font-bold uppercase tracking-wider px-7 py-4 border-2 border-ink shadow-brutal inline-flex items-center gap-2">
+                    Enter the Playground
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </a>
+                <button onclick="openDrawer()" class="btn-brutal bg-paper text-ink font-mono text-sm font-bold uppercase tracking-wider px-7 py-4 border-2 border-ink shadow-brutal inline-flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                    Drop Your Art Folder
+                </button>
+                <button onclick="shuffleAndScroll()" class="btn-brutal bg-cobalt text-paper font-mono text-sm font-bold uppercase tracking-wider px-7 py-4 border-2 border-ink shadow-brutal inline-flex items-center gap-2">
+                    <span>🎲 Surprise Me</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KINETIC MARQUEE TICKER ==================== -->
+    <div class="marquee-wrapper bg-lime border-b-4 border-ink py-4 overflow-hidden select-none">
+        <div class="animate-marquee font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-wide text-ink">
+            <span class="mx-8">&ldquo;WHAT CAN I DO FOR THE WORLD, WHAT THE WORLD CAN&rsquo;T DO FOR ITSELF.&rdquo;</span>
+            <span class="mx-4 text-vermilion">✦</span>
+            <span class="mx-8">FRIEDRICH BOOMGAARDEN</span>
+            <span class="mx-4 text-cobalt">✦</span>
+            <span class="mx-8">&ldquo;WHAT CAN I DO FOR THE WORLD, WHAT THE WORLD CAN&rsquo;T DO FOR ITSELF.&rdquo;</span>
+            <span class="mx-4 text-vermilion">✦</span>
+            <span class="mx-8">TRANSFORMING FEARS INTO OPPORTUNITIES</span>
+            <span class="mx-4 text-cobalt">✦</span>
+        </div>
+    </div>
+
+    <!-- ==================== ARTIST STATEMENT / MANIFESTO ==================== -->
+    <section id="statement" class="py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-ink bg-cobalt text-paper">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-4">
+                <div class="inline-block bg-lime text-ink font-mono text-xs font-bold uppercase tracking-widest px-3 py-1.5 border-2 border-ink shadow-[4px_4px_0px_#111] -rotate-2 mb-4">
+                    Artist Statement
+                </div>
+                <h2 class="font-display font-extrabold text-4xl sm:text-5xl leading-none uppercase">
+                    Fear <span class="text-lime">&rarr;</span> Opportunity
+                </h2>
+            </div>
+            <div class="lg:col-span-8 bg-paper text-ink border-4 border-ink shadow-brutal-vermilion p-7 sm:p-10 rotate-[0.4deg]">
+                <p class="font-sans font-semibold text-xl sm:text-2xl lg:text-3xl leading-snug">
+                    Friedrich Boomgaarden strives to make a positive impact on the world through his art. He aims to inspire people to think about the environment and their own potential, transforming fears into opportunities. His canvas is a tool for positive change.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE GALLERY PLAYGROUND ==================== -->
+    <section id="gallery" class="py-16 sm:py-24 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Gallery Controls Bar -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <p class="font-mono text-xs font-bold uppercase tracking-[0.25em] text-vermilion mb-2">// Interactive Exhibition</p>
+                    <h2 class="font-display font-extrabold text-4xl sm:text-6xl uppercase tracking-tight">
+                        The Art Wall
+                    </h2>
+                </div>
+
+                <!-- Mode Switcher & Remix Controls -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="mode-scatter" onclick="setGalleryMode('scatter')" class="btn-brutal mode-btn bg-ink text-lime font-mono text-xs font-bold uppercase tracking-wider px-5 py-3 border-2 border-ink shadow-[4px_4px_0px_#111]">
+                        🎨 Scatter Wall
                     </button>
-                    <button onclick="downloadSpecimen()" class="bg-[#e5a93b] hover:bg-[#c98f2b] text-[#22120b] p-2.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
-                        📜 Specimen PDF
+                    <button id="mode-spotlight" onclick="setGalleryMode('spotlight')" class="btn-brutal mode-btn bg-paper text-ink font-mono text-xs font-bold uppercase tracking-wider px-5 py-3 border-2 border-ink shadow-[4px_4px_0px_#111]">
+                        🔦 Spotlight Carousel
+                    </button>
+                    <button onclick="remixLayout()" class="btn-brutal bg-vermilion text-paper font-mono text-xs font-bold uppercase tracking-wider px-5 py-3 border-2 border-ink shadow-[4px_4px_0px_#111]">
+                        🔀 Remix Layout
                     </button>
                 </div>
-                <div class="text-[10px] text-[#fbf6ee]/80 leading-relaxed">
-                    💡 <strong>Tip:</strong> Download as PNG to place directly in LibreOffice Writer/Impress or use the listed TTF fonts locally.
+            </div>
+
+            <!-- Gallery Source Info Bar -->
+            <div class="bg-paper border-2 border-ink p-4 mb-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[4px_4px_0px_#111]">
+                <p id="gallery-source-info" class="font-mono text-xs font-bold text-ink/80">
+                    Showing curated studio preview artworks. Drop your folder or paste URLs in "Load Art" to load instantly!
+                </p>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="retryAutoFetch()" class="font-mono text-xs font-bold uppercase underline decoration-2 underline-offset-4 hover:text-cobalt">
+                        Retry f.boomgaarden.org
+                    </button>
+                    <span class="text-ink/40">|</span>
+                    <button onclick="openDrawer()" class="font-mono text-xs font-bold uppercase text-vermilion underline decoration-2 underline-offset-4 hover:text-ink">
+                        Manage Images
+                    </button>
                 </div>
             </div>
 
-        </section>
+            <!-- MODE 1: MASONRY SCATTER WALL -->
+            <div id="scatter-view" class="columns-1 sm:columns-2 lg:columns-3 gap-8 space-y-8">
+                <!-- Art cards dynamically injected here -->
+            </div>
 
-        <!-- Right Preview Canvas & Studio (7 columns) -->
-        <section class="lg:col-span-7 flex flex-col gap-4">
-            
-            <!-- Canvas Container -->
-            <div class="bg-[#fbf6ee] border-3 border-[#22120b] p-4 rounded-2xl shadow-[6px_6px_0px_#22120b] flex-1 flex flex-col min-h-[500px]">
-                
-                <!-- Canvas Toolbar / Status -->
-                <div class="flex justify-between items-center pb-3 border-b-2 border-[#22120b]/15 mb-3 text-xs">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-[#d95a2b]"></span>
-                        <span class="font-black uppercase tracking-wider text-[#361f14]">LIVE 70s TYPE CANVAS</span>
+            <!-- MODE 2: SPOTLIGHT CAROUSEL -->
+            <div id="spotlight-view" class="hidden">
+                <div id="spotlight-bg" class="border-4 border-ink shadow-brutal-lg p-6 sm:p-12 transition-colors duration-500 bg-lime">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <!-- Image Stage -->
+                        <div class="lg:col-span-8 flex items-center justify-center">
+                            <div class="bg-paper border-4 border-ink shadow-brutal p-3 max-w-full cursor-pointer" onclick="openLightbox(spotlightIndex)">
+                                <img id="spotlight-img" src="" alt="Spotlight Artwork" class="max-h-[60vh] w-auto object-contain mx-auto">
+                            </div>
+                        </div>
+                        <!-- Spotlight Info & Controls -->
+                        <div class="lg:col-span-4 bg-paper border-4 border-ink shadow-brutal p-6 sm:p-8 flex flex-col justify-between gap-6">
+                            <div>
+                                <span id="spotlight-counter" class="inline-block bg-ink text-lime font-mono text-xs font-bold px-2.5 py-1 mb-4">01 / 08</span>
+                                <h3 id="spotlight-title" class="font-display font-extrabold text-3xl uppercase leading-tight mb-2">Artwork Title</h3>
+                                <p id="spotlight-source" class="font-mono text-xs text-ink/60 uppercase tracking-wider mb-4">Archive Work</p>
+                                <button onclick="openLightbox(spotlightIndex)" class="btn-brutal w-full bg-cobalt text-paper font-mono text-xs font-bold uppercase tracking-wider py-3 border-2 border-ink shadow-[4px_4px_0px_#111]">
+                                    Open Frame Studio &rarr;
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-3 pt-4 border-t-2 border-ink">
+                                <button onclick="spotlightPrev()" class="btn-brutal flex-1 bg-paper text-ink font-mono text-sm font-bold py-3 border-2 border-ink shadow-[3px_3px_0px_#111]">
+                                    &larr; Prev
+                                </button>
+                                <button onclick="spotlightNext()" class="btn-brutal flex-1 bg-lime text-ink font-mono text-sm font-bold py-3 border-2 border-ink shadow-[3px_3px_0px_#111]">
+                                    Next &rarr;
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="randomizeStains()" class="px-2.5 py-1 bg-[#eae0cc] hover:bg-[#d95a2b] hover:text-white border border-[#22120b] rounded font-bold text-[10px] transition-all">
-                            🔄 Re-Stain Canvas
-                        </button>
-                        <button onclick="clearCanvasStains()" class="px-2.5 py-1 bg-[#eae0cc] hover:bg-[#b84a39] hover:text-white border border-[#22120b] rounded font-bold text-[10px] transition-all">
-                            🧹 Wipe Stains
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Interactive Canvas Wrapper -->
-                <div class="flex-1 flex items-center justify-center relative overflow-hidden rounded-xl border-2 border-[#22120b]/20 bg-[#f7f1e5] paper-texture p-4" id="canvas-wrapper">
-                    <canvas id="type-canvas" class="max-w-full max-h-[560px] object-contain shadow-sm cursor-pointer" title="Click anywhere to add manual coffee stains!"></canvas>
-                </div>
-
-                <!-- Quick Canvas Info -->
-                <div class="pt-3 border-t-2 border-[#22120b]/15 mt-3 flex flex-wrap justify-between items-center text-[11px] font-bold text-[#5c4333]">
-                    <div>Canvas Size: <span id="canvas-dim">1000 × 750 px</span></div>
-                    <div class="flex items-center gap-1 text-[#d95a2b]">
-                        <span>🖱️ Click canvas to add custom espresso splashes & mug stains!</span>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Interactive Glyphs / Font Specimen Quick View -->
-            <div class="bg-[#fbf6ee] border-3 border-[#22120b] p-4 rounded-2xl shadow-[4px_4px_0px_#22120b]">
-                <h3 class="text-xs font-black tracking-wider uppercase text-[#361f14] mb-2 flex justify-between items-center">
-                    <span>🔤 1970s Character Glyphs (Quick Reference)</span>
-                    <span class="text-[10px] text-[#d95a2b]">TTF Compliant Character Map</span>
-                </h3>
-                <div class="grid grid-cols-13 gap-1 text-center font-bold text-sm text-[#22120b] bg-[#f0e4cf] p-2.5 rounded-lg border border-[#22120b]/20 overflow-x-auto" id="glyph-preview-strip">
-                    <!-- Populated dynamically -->
                 </div>
             </div>
+        </div>
+    </section>
 
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-[#22120b] text-[#fbf6ee]/80 text-center py-4 text-xs mt-8 border-t-4 border-[#d95a2b]">
-        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
-            <div>© 1970s Type Studio • Formatted for LibreOffice, Illustrator, and Print</div>
-            <div class="flex gap-4">
-                <span class="hover:text-white cursor-pointer">TrueType .TTF Ready</span>
-                <span>•</span>
-                <span class="hover:text-white cursor-pointer">Procedural Coffee Stain Shader</span>
-                <span>•</span>
-                <span class="hover:text-white cursor-pointer">100% Free Open Source</span>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-ink text-paper border-t-4 border-ink py-14 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+            <div>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl uppercase text-lime mb-2">Friedrich Boomgaarden</h3>
+                <p class="font-mono text-xs text-paper/70 max-w-md leading-relaxed">
+                    &ldquo;WHAT CAN I DO FOR THE WORLD, WHAT THE WORLD CAN&rsquo;T DO FOR ITSELF.&rdquo;
+                </p>
             </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="http://f.boomgaarden.org/" target="_blank" rel="noopener noreferrer" class="btn-brutal bg-paper text-ink font-mono text-xs font-bold uppercase px-5 py-3 border-2 border-ink shadow-[4px_4px_0px_#D4FF00]">
+                    Original Archive ↗
+                </a>
+                <button onclick="openDrawer()" class="btn-brutal bg-vermilion text-paper font-mono text-xs font-bold uppercase px-5 py-3 border-2 border-ink shadow-[4px_4px_0px_#FAF7F0]">
+                    Load / Export Images
+                </button>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-paper/20 flex flex-col sm:flex-row justify-between items-center font-mono text-[11px] text-paper/50 gap-2">
+            <span>&copy; <span id="year"></span> Friedrich Boomgaarden. All rights reserved.</span>
+            <span>Single-File Interactive Portfolio &bull; Ready for GitHub Pages</span>
         </div>
     </footer>
 
-    <!-- Core App Logic -->
+    <!-- ==================== STUDIO ART LOADER DRAWER ==================== -->
+    <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-sm"></div>
+    <aside id="studio-drawer" class="closed fixed top-0 right-0 bottom-0 z-50 w-full max-w-lg bg-paper border-l-4 border-ink shadow-2xl flex flex-col overflow-y-auto">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b-4 border-ink bg-lime flex items-center justify-between">
+            <div>
+                <p class="font-mono text-[10px] font-bold uppercase tracking-widest">No Code Editing Needed</p>
+                <h3 class="font-display font-extrabold text-2xl uppercase">Art Studio Loader</h3>
+            </div>
+            <button onclick="closeDrawer()" aria-label="Close drawer" class="w-10 h-10 bg-paper border-2 border-ink font-bold text-xl flex items-center justify-center shadow-[3px_3px_0px_#111] hover:bg-vermilion hover:text-paper transition-colors">
+                &times;
+            </button>
+        </div>
+
+        <div class="p-6 space-y-8 flex-1">
+            <!-- Option 1: Drag & Drop Local Files -->
+            <div>
+                <h4 class="font-display font-bold text-lg uppercase mb-2 flex items-center gap-2">
+                    <span class="bg-ink text-lime font-mono text-xs px-2 py-0.5">01</span>
+                    Drag &amp; Drop Your Art Folder
+                </h4>
+                <p class="text-xs font-sans text-ink/70 mb-3">
+                    Drop 10–50 images from your computer at once. They load instantaneously into the gallery.
+                </p>
+                <div id="drop-zone" class="border-4 border-dashed border-ink bg-white hover:bg-lime/20 transition-colors p-8 text-center cursor-pointer shadow-[4px_4px_0px_#111]">
+                    <input id="file-input" type="file" accept="image/*" multiple class="hidden">
+                    <svg class="w-10 h-10 mx-auto mb-3 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                    <p class="font-mono text-xs font-bold uppercase">Drop images here or click to browse</p>
+                    <p class="text-[11px] text-ink/50 mt-1">JPG, PNG, WEBP, GIF supported</p>
+                </div>
+            </div>
+
+            <!-- Option 2: Paste Image URLs -->
+            <div>
+                <h4 class="font-display font-bold text-lg uppercase mb-2 flex items-center gap-2">
+                    <span class="bg-ink text-lime font-mono text-xs px-2 py-0.5">02</span>
+                    Paste Image URLs (One Per Line)
+                </h4>
+                <p class="text-xs text-ink/70 mb-3">
+                    Paste direct links from <span class="font-mono font-bold">f.boomgaarden.org</span> or anywhere else.
+                </p>
+                <textarea id="url-textarea" rows="5" placeholder="http://f.boomgaarden.org/art1.jpg&#10;http://f.boomgaarden.org/art2.jpg&#10;https://..." class="w-full font-mono text-xs p-3 border-2 border-ink bg-white focus:outline-none focus:ring-2 focus:ring-cobalt shadow-[4px_4px_0px_#111]"></textarea>
+                <div class="flex gap-3 mt-3">
+                    <button onclick="loadFromTextarea(false)" class="btn-brutal flex-1 bg-cobalt text-paper font-mono text-xs font-bold uppercase py-2.5 border-2 border-ink shadow-[3px_3px_0px_#111]">
+                        Replace Gallery
+                    </button>
+                    <button onclick="loadFromTextarea(true)" class="btn-brutal flex-1 bg-paper text-ink font-mono text-xs font-bold uppercase py-2.5 border-2 border-ink shadow-[3px_3px_0px_#111]">
+                        + Append to Gallery
+                    </button>
+                </div>
+            </div>
+
+            <!-- Option 3: Auto-Fetch & Quick Export -->
+            <div class="pt-4 border-t-2 border-ink space-y-3">
+                <h4 class="font-display font-bold text-lg uppercase flex items-center gap-2">
+                    <span class="bg-ink text-lime font-mono text-xs px-2 py-0.5">03</span>
+                    Sync &amp; GitHub Pages Export
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="retryAutoFetch()" class="btn-brutal bg-vermilion text-paper font-mono text-xs font-bold uppercase py-3 px-4 border-2 border-ink shadow-[3px_3px_0px_#111]">
+                        ↻ Auto-Fetch Site
+                    </button>
+                    <button onclick="copyImageList()" class="btn-brutal bg-ink text-lime font-mono text-xs font-bold uppercase py-3 px-4 border-2 border-ink shadow-[3px_3px_0px_#111]">
+                        📋 Copy URL List
+                    </button>
+                </div>
+                <button onclick="exportReadyHTML()" class="btn-brutal w-full bg-lime text-ink font-mono text-xs font-bold uppercase py-3 px-4 border-2 border-ink shadow-[3px_3px_0px_#111]">
+                    ⚡ Download GitHub-Ready index.html
+                </button>
+                <p class="text-[11px] text-ink/60 leading-relaxed">
+                    <strong>Pro Tip:</strong> Because browsers can block HTTP images from <span class="font-mono">http://f.boomgaarden.org/</span> on HTTPS GitHub Pages, dropping your local images or uploading them into an <span class="font-mono">images/</span> folder on GitHub guarantees 100% reliability!
+                </p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== FULL-SCREEN LIGHTBOX WITH FRAME STUDIO ==================== -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 bg-ink/95 backdrop-blur-md flex flex-col items-center justify-between p-4 sm:p-6">
+        <!-- Top Toolbar -->
+        <div class="w-full max-w-6xl flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span id="lightbox-counter" class="bg-lime text-ink font-mono text-xs font-bold px-3 py-1 border-2 border-ink">1 / 8</span>
+                <h3 id="lightbox-title" class="font-display font-bold text-paper text-lg sm:text-xl uppercase truncate max-w-[200px] sm:max-w-md">Artwork</h3>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleZoom()" class="bg-paper text-ink font-mono text-xs font-bold uppercase px-3 py-2 border-2 border-ink hover:bg-lime transition-colors">
+                    🔍 Zoom
+                </button>
+                <button onclick="closeLightbox()" class="bg-vermilion text-paper font-mono text-xs font-bold uppercase px-4 py-2 border-2 border-ink hover:bg-paper hover:text-ink transition-colors">
+                    Close &times;
+                </button>
+            </div>
+        </div>
+
+        <!-- Center Stage -->
+        <div class="relative w-full max-w-6xl flex-1 flex items-center justify-center my-4 overflow-hidden">
+            <button onclick="lightboxPrev()" aria-label="Previous" class="absolute left-0 sm:left-2 z-20 w-12 h-12 bg-paper text-ink border-2 border-ink shadow-[4px_4px_0px_#D4FF00] font-bold text-xl flex items-center justify-center hover:bg-lime transition-colors">
+                &larr;
+            </button>
+
+            <div id="lightbox-frame-wrapper" class="frame-black transition-all duration-300 max-h-[68vh] max-w-[82vw] flex items-center justify-center cursor-zoom-in" onclick="toggleZoom()">
+                <img id="lightbox-img" src="" alt="Artwork preview" class="max-h-[58vh] max-w-[74vw] object-contain transition-transform duration-300">
+            </div>
+
+            <button onclick="lightboxNext()" aria-label="Next" class="absolute right-0 sm:right-2 z-20 w-12 h-12 bg-paper text-ink border-2 border-ink shadow-[4px_4px_0px_#D4FF00] font-bold text-xl flex items-center justify-center hover:bg-lime transition-colors">
+                &rarr;
+            </button>
+        </div>
+
+        <!-- Bottom Frame Switcher -->
+        <div class="w-full max-w-6xl flex flex-wrap items-center justify-center gap-2 sm:gap-3 bg-paper border-2 border-ink px-4 py-3 shadow-[4px_4px_0px_#D4FF00]">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider mr-2">Preview Frame:</span>
+            <button onclick="setFrame('frame-none')" class="font-mono text-xs font-bold uppercase px-3 py-1.5 border-2 border-ink hover:bg-lime transition-colors">Raw</button>
+            <button onclick="setFrame('frame-black')" class="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-ink text-paper border-2 border-ink hover:opacity-80 transition-opacity">Black</button>
+            <button onclick="setFrame('frame-white')" class="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-white text-ink border-2 border-ink hover:bg-paper transition-colors">White</button>
+            <button onclick="setFrame('frame-gold')" class="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-[#D4AF37] text-ink border-2 border-ink hover:brightness-110 transition-all">Gold</button>
+            <button onclick="setFrame('frame-neon')" class="font-mono text-xs font-bold uppercase px-3 py-1.5 bg-lime text-ink border-2 border-ink hover:brightness-95 transition-all">Neon</button>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] bg-ink text-lime border-2 border-lime shadow-brutal font-mono text-xs font-bold uppercase tracking-wider px-6 py-3 opacity-0 pointer-events-none transition-opacity duration-300">
+        Notification
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
     <script>
-        const canvas = document.getElementById('type-canvas');
-        const ctx = canvas.getContext('2d');
+        // Set footer year
+        document.getElementById('year').textContent = new Date().getFullYear();
 
-        // App state
-        let currentTab = 'text';
-        let primaryColor = '#361f14';
-        let secondaryColor = '#59321c';
-        let accentColor = '#f5e6cf';
-        let bgStyle = 'paper'; // 'paper', 'coffee', 'transparent'
-        let manualStains = [];
+        // Palette colors used for dynamic spotlight backgrounds & sparks
+        const palette = ['#D4FF00', '#1D4ED8', '#FF4500', '#FF2E93', '#FAF7F0'];
 
-        // Set dimensions
-        canvas.width = 1000;
-        canvas.height = 700;
+        // Curated vibrant fallback artworks so the gallery looks breathtaking immediately
+        const fallbackArtworks = [
+            { title: "Solar Awakening", src: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=900&q=80", source: "Curated Studio Preview" },
+            { title: "Kinetic Horizon", src: "https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=900&q=80", source: "Curated Studio Preview" },
+            { title: "Roots of Change", src: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=900&q=80", source: "Curated Studio Preview" },
+            { title: "Transforming Fear", src: "https://images.unsplash.com/photo-1547891654-e66ed7ebb968?auto=format&fit=crop&w=900&q=80", source: "Curated Studio Preview" },
+            { title: "Earth Pulse", src: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=900&q=80", source: "Curated Studio Preview" },
+            { title: "Canvas Catalyst", src: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80", source: "Curated Studio Preview" },
+            { title: "Uncharted Potential", src: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&fit=crop&w=900&q=80", source: "Curated Studio Preview" },
+            { title: "Tomorrow's Light", src: "https://images.unsplash.com/photo-1507608869274-d3177c8bb4c7?auto=format&fit=crop&w=900&q=80", source: "Curated Studio Preview" }
+        ];
 
-        // Ensure font is loaded before rendering
-        document.fonts.ready.then(() => {
-            updateCanvas();
+        // Global State
+        let artworks = [...fallbackArtworks];
+        let currentMode = 'scatter';
+        let spotlightIndex = 0;
+        let lightboxIndex = 0;
+        let isZoomed = false;
+        let tiltAngles = [];
+
+        // Show Toast Message (no alert())
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => toast.classList.add('opacity-0'), 3000);
+        }
+
+        // Update Status Pill in Hero
+        function setFetchStatus(text, colorClass) {
+            document.getElementById('fetch-status-text').textContent = text;
+            const dot = document.getElementById('fetch-status-dot');
+            dot.className = `w-3 h-3 rounded-full border border-ink ${colorClass}`;
+        }
+
+        // Update Counter Badge
+        function updateCountBadge() {
+            document.getElementById('art-count-badge').textContent = artworks.length;
+        }
+
+        // Generate random playful tilts for the scatter wall
+        function generateTilts() {
+            tiltAngles = artworks.map(() => (Math.random() * 5 - 2.5).toFixed(2));
+        }
+
+        // Render Scatter Wall View
+        function renderScatterWall() {
+            const container = document.getElementById('scatter-view');
+            if (tiltAngles.length !== artworks.length) generateTilts();
+
+            container.innerHTML = artworks.map((art, i) => {
+                const accent = palette[i % palette.length];
+                const angle = tiltAngles[i];
+                return `
+                    <article
+                        class="art-card bg-paper border-4 border-ink shadow-brutal p-3 cursor-pointer relative group"
+                        style="transform: rotate(${angle}deg);"
+                        onmousemove="handleCardTilt(event, this)"
+                        onmouseleave="resetCardTilt(this, ${angle})"
+                        onclick="openLightbox(${i})"
+                    >
+                        <div class="relative overflow-hidden border-2 border-ink bg-ink/5">
+                            <img
+                                src="${art.src}"
+                                alt="${art.title}"
+                                loading="lazy"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x700/FAF7F0/111111?text=Artwork';"
+                                class="w-full h-auto object-cover block transition-transform duration-500 group-hover:scale-105"
+                            >
+                            <div class="absolute top-3 right-3 bg-ink text-lime font-mono text-[10px] font-bold px-2 py-1 border border-lime opacity-0 group-hover:opacity-100 transition-opacity">
+                                ZOOM &amp; FRAME ↗
+                            </div>
+                        </div>
+                        <div class="mt-3 flex items-center justify-between gap-2">
+                            <h3 class="font-display font-bold text-base uppercase truncate">${art.title}</h3>
+                            <span class="w-4 h-4 rounded-full border-2 border-ink shrink-0" style="background:${accent};"></span>
+                        </div>
+                        <p class="font-mono text-[10px] uppercase tracking-wider text-ink/60">${art.source}</p>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // 3D Tilt on Mousemove for Gallery Cards
+        window.handleCardTilt = function(e, el) {
+            const rect = el.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            el.style.transform = `perspective(700px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg) scale(1.03)`;
+        };
+        window.resetCardTilt = function(el, angle) {
+            el.style.transform = `rotate(${angle}deg)`;
+        };
+
+        // Render Spotlight Carousel
+        function renderSpotlight() {
+            if (!artworks.length) return;
+            const art = artworks[spotlightIndex];
+            const bg = palette[spotlightIndex % palette.length];
+            document.getElementById('spotlight-bg').style.backgroundColor = bg;
+            document.getElementById('spotlight-img').src = art.src;
+            document.getElementById('spotlight-title').textContent = art.title;
+            document.getElementById('spotlight-source').textContent = art.source;
+            document.getElementById('spotlight-counter').textContent = `${String(spotlightIndex + 1).padStart(2, '0')} / ${String(artworks.length).padStart(2, '0')}`;
+        }
+
+        window.spotlightNext = function() {
+            spotlightIndex = (spotlightIndex + 1) % artworks.length;
+            renderSpotlight();
+        };
+        window.spotlightPrev = function() {
+            spotlightIndex = (spotlightIndex - 1 + artworks.length) % artworks.length;
+            renderSpotlight();
+        };
+
+        // Switch Gallery Modes
+        window.setGalleryMode = function(mode) {
+            currentMode = mode;
+            const scatterView = document.getElementById('scatter-view');
+            const spotlightView = document.getElementById('spotlight-view');
+            const scatterBtn = document.getElementById('mode-scatter');
+            const spotlightBtn = document.getElementById('mode-spotlight');
+
+            if (mode === 'scatter') {
+                scatterView.classList.remove('hidden');
+                spotlightView.classList.add('hidden');
+                scatterBtn.classList.add('bg-ink', 'text-lime');
+                scatterBtn.classList.remove('bg-paper', 'text-ink');
+                spotlightBtn.classList.add('bg-paper', 'text-ink');
+                spotlightBtn.classList.remove('bg-ink', 'text-lime');
+                renderScatterWall();
+            } else {
+                scatterView.classList.add('hidden');
+                spotlightView.classList.remove('hidden');
+                spotlightBtn.classList.add('bg-ink', 'text-lime');
+                spotlightBtn.classList.remove('bg-paper', 'text-ink');
+                scatterBtn.classList.add('bg-paper', 'text-ink');
+                scatterBtn.classList.remove('bg-ink', 'text-lime');
+                renderSpotlight();
+            }
+        };
+
+        // Shuffle / Remix Layout
+        window.remixLayout = function() {
+            artworks = [...artworks].sort(() => Math.random() - 0.5);
+            generateTilts();
+            spotlightIndex = 0;
+            renderScatterWall();
+            renderSpotlight();
+            showToast('Layout remixed! Fresh perspective unlocked.');
+        };
+
+        window.shuffleAndScroll = function() {
+            remixLayout();
+            document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // ==================== SMART AUTO-FETCH FROM f.boomgaarden.org ====================
+        async function autoFetchFromWebsite() {
+            const targetUrl = 'http://f.boomgaarden.org/';
+            const proxies = [
+                `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`,
+                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+            ];
+
+            setFetchStatus('Scanning f.boomgaarden.org for artworks...', 'bg-lime animate-pulse');
+
+            for (const proxyUrl of proxies) {
+                try {
+                    const controller = new AbortController();
+                    const timeout = setTimeout(() => controller.abort(), 5500);
+                    const res = await fetch(proxyUrl, { signal: controller.signal });
+                    clearTimeout(timeout);
+
+                    if (!res.ok) continue;
+
+                    let htmlText = '';
+                    if (proxyUrl.includes('allorigins')) {
+                        const data = await res.json();
+                        htmlText = data.contents || '';
+                    } else {
+                        htmlText = await res.text();
+                    }
+
+                    if (!htmlText) continue;
+
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(htmlText, 'text/html');
+                    const imgs = Array.from(doc.querySelectorAll('img'));
+                    const discovered = [];
+
+                    imgs.forEach((img, idx) => {
+                        let rawSrc = img.getAttribute('src');
+                        if (!rawSrc) return;
+                        try {
+                            const absoluteUrl = new URL(rawSrc, targetUrl).href;
+                            if (!discovered.some(a => a.src === absoluteUrl)) {
+                                const title = img.getAttribute('alt') || `Boomgaarden Work #${idx + 1}`;
+                                discovered.push({
+                                    title: title.trim() || `Boomgaarden Work #${idx + 1}`,
+                                    src: absoluteUrl,
+                                    source: 'f.boomgaarden.org'
+                                });
+                            }
+                        } catch (e) {}
+                    });
+
+                    if (discovered.length > 0) {
+                        artworks = discovered;
+                        generateTilts();
+                        updateCountBadge();
+                        renderScatterWall();
+                        renderSpotlight();
+                        setFetchStatus(`Loaded ${discovered.length} works from f.boomgaarden.org`, 'bg-lime');
+                        document.getElementById('gallery-source-info').textContent = `Showing ${discovered.length} artworks dynamically fetched from http://f.boomgaarden.org/`;
+                        showToast(`Fetched ${discovered.length} images from f.boomgaarden.org!`);
+                        return;
+                    }
+                } catch (err) {
+                    // Proxy unreachable or timed out; try next
+                }
+            }
+
+            // Fallback gracefully if CORS proxies are blocked or site unreachable
+            setFetchStatus('Live site blocked by browser — Studio Preview Active', 'bg-vermilion');
+            document.getElementById('gallery-source-info').textContent = 'Direct HTTP fetch from f.boomgaarden.org was blocked. Showing curated preview — click "Load Art" to drop your folder!';
+        }
+
+        window.retryAutoFetch = function() {
+            autoFetchFromWebsite();
+        };
+
+        // ==================== STUDIO LOADER DRAWER ====================
+        window.openDrawer = function() {
+            document.getElementById('studio-drawer').classList.remove('closed');
+            document.getElementById('studio-drawer').classList.add('open');
+            document.getElementById('drawer-backdrop').classList.remove('hidden');
+        };
+        window.closeDrawer = function() {
+            document.getElementById('studio-drawer').classList.add('closed');
+            document.getElementById('studio-drawer').classList.remove('open');
+            document.getElementById('drawer-backdrop').classList.add('hidden');
+        };
+
+        // Drag & Drop File Handling
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('bg-lime/40');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('bg-lime/40'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('bg-lime/40');
+            handleFiles(e.dataTransfer.files);
+        });
+        fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+        function handleFiles(fileList) {
+            const files = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+            if (!files.length) {
+                showToast('Please drop valid image files (JPG, PNG, WEBP).');
+                return;
+            }
+            const loaded = files.map(file => ({
+                title: file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
+                src: URL.createObjectURL(file),
+                source: 'Local Art Folder'
+            }));
+
+            artworks = loaded;
+            generateTilts();
+            spotlightIndex = 0;
+            updateCountBadge();
+            renderScatterWall();
+            renderSpotlight();
+            setFetchStatus(`Loaded ${loaded.length} local artworks!`, 'bg-lime');
+            document.getElementById('gallery-source-info').textContent = `Showing ${loaded.length} images loaded directly from your computer.`;
+            showToast(`Instant load: ${loaded.length} artworks added!`);
+            closeDrawer();
+        }
+
+        // Load from Textarea URLs
+        window.loadFromTextarea = function(append) {
+            const raw = document.getElementById('url-textarea').value.trim();
+            if (!raw) {
+                showToast('Paste at least one image URL first.');
+                return;
+            }
+            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.startsWith('http') || l.startsWith('/') || l.startsWith('./') || l.startsWith('images/'));
+            if (!lines.length) {
+                showToast('No valid URLs found.');
+                return;
+            }
+            const items = lines.map((url, idx) => ({
+                title: `Artwork #${idx + 1}`,
+                src: url,
+                source: 'Custom URL'
+            }));
+            artworks = append ? [...artworks, ...items] : items;
+            generateTilts();
+            spotlightIndex = 0;
+            updateCountBadge();
+            renderScatterWall();
+            renderSpotlight();
+            setFetchStatus(`Loaded ${artworks.length} custom artworks!`, 'bg-lime');
+            showToast(`Gallery updated with ${items.length} URL(s)!`);
+            closeDrawer();
+        };
+
+        // Copy URL List Helper
+        window.copyImageList = function() {
+            const list = artworks.map(a => a.src).join('\n');
+            const temp = document.createElement('textarea');
+            temp.value = list;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Image URL list copied to clipboard!');
+        };
+
+        // Export GitHub-Ready HTML with current URLs embedded
+        window.exportReadyHTML = function() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob(['<!DOCTYPE html>\n' + htmlContent], { type: 'text/html' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'index.html';
+            a.click();
+            showToast('Downloaded index.html ready for GitHub Pages!');
+        };
+
+        // ==================== FULLSCREEN LIGHTBOX & FRAME STUDIO ====================
+        window.openLightbox = function(index) {
+            lightboxIndex = index;
+            isZoomed = false;
+            updateLightbox();
+            document.getElementById('lightbox').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        };
+        window.closeLightbox = function() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        };
+        function updateLightbox() {
+            const art = artworks[lightboxIndex];
+            const img = document.getElementById('lightbox-img');
+            img.src = art.src;
+            img.style.transform = isZoomed ? 'scale(1.65)' : 'scale(1)';
+            document.getElementById('lightbox-title').textContent = art.title;
+            document.getElementById('lightbox-counter').textContent = `${lightboxIndex + 1} / ${artworks.length}`;
+        }
+        window.lightboxNext = function() {
+            lightboxIndex = (lightboxIndex + 1) % artworks.length;
+            isZoomed = false;
+            updateLightbox();
+        };
+        window.lightboxPrev = function() {
+            lightboxIndex = (lightboxIndex - 1 + artworks.length) % artworks.length;
+            isZoomed = false;
+            updateLightbox();
+        };
+        window.toggleZoom = function() {
+            isZoomed = !isZoomed;
+            const img = document.getElementById('lightbox-img');
+            const wrapper = document.getElementById('lightbox-frame-wrapper');
+            img.style.transform = isZoomed ? 'scale(1.65)' : 'scale(1)';
+            wrapper.style.cursor = isZoomed ? 'zoom-out' : 'zoom-in';
+        };
+        window.setFrame = function(frameClass) {
+            const wrapper = document.getElementById('lightbox-frame-wrapper');
+            wrapper.className = `${frameClass} transition-all duration-300 max-h-[68vh] max-w-[82vw] flex items-center justify-center`;
+        };
+
+        // Keyboard Navigation for Lightbox
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') lightboxNext();
+            if (e.key === 'ArrowLeft') lightboxPrev();
         });
 
-        // Event listeners
-        window.addEventListener('resize', updateCanvas);
-        canvas.addEventListener('click', addManualStain);
-
-        function switchTab(tab) {
-            currentTab = tab;
-            document.getElementById('tab-text').className = `flex-1 py-2 text-xs font-black uppercase tracking-wider rounded-lg transition-all ${tab === 'text' ? 'bg-[#22120b] text-[#fbf6ee]' : 'text-[#22120b] hover:bg-[#eae0cc]'}`;
-            document.getElementById('tab-specimen').className = `flex-1 py-2 text-xs font-black uppercase tracking-wider rounded-lg transition-all ${tab === 'specimen' ? 'bg-[#22120b] text-[#fbf6ee]' : 'text-[#22120b] hover:bg-[#eae0cc]'}`;
-            document.getElementById('tab-stains').className = `flex-1 py-2 text-xs font-black uppercase tracking-wider rounded-lg transition-all ${tab === 'stains' ? 'bg-[#22120b] text-[#fbf6ee]' : 'text-[#22120b] hover:bg-[#eae0cc]'}`;
-
-            if (tab === 'specimen') {
-                document.getElementById('text-input').value = "A B C D E F G H I J K L M\nN O P Q R S T U V W X Y Z\n0 1 2 3 4 5 6 7 8 9 & !";
-                document.getElementById('warp-effect').value = 'none';
-            } else if (tab === 'text') {
-                document.getElementById('text-input').value = "BREW STAIN";
-            } else if (tab === 'stains') {
-                document.getElementById('text-input').value = "DARK ROAST\nCOFFEE TYPE";
-                document.getElementById('coffee-rings').value = 4;
-                document.getElementById('coffee-splatters').value = 45;
-                document.getElementById('bleed-intensity').value = 6;
-            }
-            updateCanvas();
-        }
-
-        function applyPreset(preset) {
-            const fontSelect = document.getElementById('font-family');
-            const warpSelect = document.getElementById('warp-effect');
-            const depthInput = document.getElementById('shadow-depth');
-            const sizeInput = document.getElementById('font-size');
-            const textInput = document.getElementById('text-input');
-            const bleed = document.getElementById('bleed-intensity');
-            const rings = document.getElementById('coffee-rings');
-            const splatters = document.getElementById('coffee-splatters');
-
-            if (preset === 'coffee') {
-                textInput.value = "DARK ROAST\nSTAIN TYPE";
-                fontSelect.value = "Pirata One";
-                warpSelect.value = "arch-up";
-                depthInput.value = 6;
-                sizeInput.value = 85;
-                bleed.value = 5;
-                rings.value = 3;
-                splatters.value = 40;
-                setPalette('#361f14', '#5c351b', '#ead9be');
-                setBg('paper');
-            } else if (preset === 'groovy') {
-                textInput.value = "GROOVY\nFUNK 1970";
-                fontSelect.value = "Spicy Rice";
-                warpSelect.value = "wave";
-                depthInput.value = 18;
-                sizeInput.value = 80;
-                bleed.value = 1;
-                rings.value = 1;
-                splatters.value = 10;
-                setPalette('#d95a2b', '#e5a93b', '#361f14');
-                setBg('paper');
-            } else if (preset === 'blackletter') {
-                textInput.value = "The Gothic Revival\nBLACKLETTER 70S";
-                fontSelect.value = "UnifrakturMaguntia";
-                warpSelect.value = "none";
-                depthInput.value = 4;
-                sizeInput.value = 65;
-                bleed.value = 4;
-                rings.value = 2;
-                splatters.value = 25;
-                setPalette('#22120b', '#422416', '#eadbc1');
-                setBg('paper');
-            } else if (preset === 'heavy-black') {
-                textInput.value = "COOPER STYLE\nBLACK WEIGHT";
-                fontSelect.value = "Fraunces";
-                warpSelect.value = "arch-up";
-                depthInput.value = 15;
-                sizeInput.value = 75;
-                bleed.value = 2;
-                rings.value = 1;
-                splatters.value = 15;
-                setPalette('#361f14', '#b84a39', '#e5a93b');
-                setBg('paper');
-            }
-            updateCanvas();
-        }
-
-        function setPalette(p1, p2, p3) {
-            primaryColor = p1;
-            secondaryColor = p2;
-            accentColor = p3;
-            updateCanvas();
-        }
-
-        function setBg(style) {
-            bgStyle = style;
-            ['bg-paper', 'bg-coffee', 'bg-trans'].forEach(id => {
-                document.getElementById(id).classList.remove('bg-[#22120b]', 'text-white', 'border-[#d95a2b]');
-            });
-            const activeId = style === 'paper' ? 'bg-paper' : style === 'coffee' ? 'bg-coffee' : 'bg-trans';
-            document.getElementById(activeId).classList.add('bg-[#22120b]', 'text-white', 'border-[#d95a2b]');
-            updateCanvas();
-        }
-
-        function randomizeStains() {
-            manualStains = [];
-            for (let i = 0; i < 6; i++) {
-                manualStains.push({
-                    type: Math.random() > 0.4 ? 'splatter' : 'ring',
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    radius: Math.random() * 40 + 15,
-                    opacity: Math.random() * 0.4 + 0.3
-                });
-            }
-            updateCanvas();
-        }
-
-        function clearCanvasStains() {
-            manualStains = [];
-            document.getElementById('coffee-rings').value = 0;
-            document.getElementById('coffee-splatters').value = 0;
-            document.getElementById('bleed-intensity').value = 0;
-            updateCanvas();
-        }
-
-        function addManualStain(e) {
-            const rect = canvas.getBoundingClientRect();
-            const scaleX = canvas.width / rect.width;
-            const scaleY = canvas.height / rect.height;
-            const x = (e.clientX - rect.left) * scaleX;
-            const y = (e.clientY - rect.top) * scaleY;
-
-            manualStains.push({
-                type: Math.random() > 0.5 ? 'splatter' : 'ring',
-                x: x,
-                y: y,
-                radius: Math.random() * 35 + 15,
-                opacity: Math.random() * 0.5 + 0.3
-            });
-            updateCanvas();
-        }
-
-        function updateCanvas() {
-            // Read inputs
-            const text = document.getElementById('text-input').value;
-            const fontName = document.getElementById('font-family').value;
-            const fontSize = parseInt(document.getElementById('font-size').value);
-            const letterSpacing = parseInt(document.getElementById('letter-spacing').value);
-            const warp = document.getElementById('warp-effect').value;
-            const depth = parseInt(document.getElementById('shadow-depth').value);
-            const angle = parseInt(document.getElementById('shadow-angle').value) * Math.PI / 180;
-            const bleed = parseInt(document.getElementById('bleed-intensity').value);
-            const rings = parseInt(document.getElementById('coffee-rings').value);
-            const splatters = parseInt(document.getElementById('coffee-splatters').value);
-
-            // Update badges
-            document.getElementById('bleed-val').innerText = bleed;
-            document.getElementById('rings-val').innerText = rings;
-            document.getElementById('splatters-val').innerText = splatters;
-
-            // Clear / draw background
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            if (bgStyle === 'paper') {
-                ctx.fillStyle = '#fcf8f0';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                // Subtle paper grain
-                ctx.fillStyle = 'rgba(215, 195, 170, 0.1)';
-                for (let i = 0; i < 2000; i++) {
-                    ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 1.5, 1.5);
-                }
-            } else if (bgStyle === 'coffee') {
-                ctx.fillStyle = '#e8d6bd';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                // Paper grain
-                ctx.fillStyle = 'rgba(140, 90, 50, 0.15)';
-                for (let i = 0; i < 3000; i++) {
-                    ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 1.5, 1.5);
-                }
-            } else {
-                // Transparent checkered preview
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.fillStyle = '#f0f0f0';
-                const size = 15;
-                for (let y = 0; y < canvas.height; y += size) {
-                    for (let x = (y / size) % 2 * size; x < canvas.width; x += size * 2) {
-                        ctx.fillRect(x, y, size, size);
-                    }
-                }
+        // Subtle Hero Geometric Parallax + Canvas Spark Cursor Trail
+        let lastSpark = 0;
+        document.addEventListener('mousemove', (e) => {
+            // Subtle parallax for hero shapes
+            const s1 = document.getElementById('hero-shape-1');
+            const s2 = document.getElementById('hero-shape-2');
+            if (s1 && s2 && window.scrollY < 700) {
+                const dx = (e.clientX / window.innerWidth - 0.5) * 20;
+                const dy = (e.clientY / window.innerHeight - 0.5) * 20;
+                s1.style.transform = `translate(${dx}px, ${dy}px)`;
+                s2.style.transform = `translate(${-dx * 0.7}px, ${-dy * 0.7}px) rotate(12deg)`;
             }
 
-            // Draw coffee rings in background if specified
-            drawProceduralCoffeeRings(rings);
-
-            // Procedural splatters in background
-            drawProceduralSplatters(splatters);
-
-            // Draw manual user clicks
-            drawManualStains();
-
-            // Prepare text styling
-            ctx.font = `900 ${fontSize}px "${fontName}", "Fraunces", cursive, serif`;
-            ctx.textBaseline = 'middle';
-            ctx.textAlign = 'center';
-
-            const lines = text.split('\n');
-            const lineHeight = fontSize * 1.15;
-            const startY = (canvas.height - (lines.length - 1) * lineHeight) / 2;
-
-            // Draw 1970s typography text with effects
-            lines.forEach((line, lineIndex) => {
-                const y = startY + lineIndex * lineHeight;
-                drawWarpedText(line, canvas.width / 2, y, fontSize, letterSpacing, warp, depth, angle, bleed);
-            });
-
-            // Foreground coffee stain splashes / drips on top of text
-            if (bleed > 2) {
-                drawOverlyingBleedDrops();
+            // Throttled colorful spark trail
+            const now = Date.now();
+            if (now - lastSpark > 55) {
+                lastSpark = now;
+                const spark = document.createElement('span');
+                spark.className = 'spark';
+                const size = Math.random() * 7 + 4;
+                spark.style.width = `${size}px`;
+                spark.style.height = `${size}px`;
+                spark.style.left = `${e.clientX}px`;
+                spark.style.top = `${e.clientY}px`;
+                spark.style.background = palette[Math.floor(Math.random() * (palette.length - 1))];
+                spark.style.border = '1px solid #111';
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), 650);
             }
+        });
 
-            // Vignette / border texture
-            if (bgStyle !== 'transparent') {
-                const grad = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, canvas.width / 3, canvas.width / 2, canvas.height / 2, canvas.width / 1.4);
-                grad.addColorStop(0, 'rgba(0,0,0,0)');
-                grad.addColorStop(1, 'rgba(80, 45, 20, 0.15)');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-            }
-        }
-
-        // Draw warped text + 3D extrusion
-        function drawWarpedText(line, centerX, centerY, size, spacing, warp, depth, angle, bleed) {
-            const chars = line.split('');
-            const charWidths = chars.map(c => ctx.measureText(c).width + spacing);
-            const totalWidth = charWidths.reduce((a, b) => a + b, 0);
-            let startX = centerX - totalWidth / 2;
-
-            // Render each character
-            chars.forEach((char, i) => {
-                const curWidth = charWidths[i];
-                const x = startX + curWidth / 2;
-                startX += curWidth;
-
-                // Compute warp offsets
-                let warpY = 0;
-                let angleOffset = 0;
-                const ratio = (x - (centerX - totalWidth / 2)) / totalWidth; // 0 to 1
-
-                if (warp === 'arch-up') {
-                    warpY = -Math.sin(ratio * Math.PI) * 45;
-                } else if (warp === 'arch-down') {
-                    warpY = Math.sin(ratio * Math.PI) * 45;
-                } else if (warp === 'wave') {
-                    warpY = Math.sin(ratio * Math.PI * 2) * 25;
-                    angleOffset = Math.cos(ratio * Math.PI * 2) * 0.15;
-                } else if (warp === 'bulge') {
-                    warpY = (Math.sin(ratio * Math.PI) - 0.5) * 15;
-                }
-
-                ctx.save();
-                ctx.translate(x, centerY + warpY);
-                ctx.rotate(angleOffset);
-
-                // 1. 3D Layer Extrusion (70s Step Shadow)
-                if (depth > 0) {
-                    const steps = Math.min(depth, 25);
-                    const dx = Math.cos(angle);
-                    const dy = Math.sin(angle);
-                    for (let s = steps; s > 0; s--) {
-                        ctx.fillStyle = s === steps ? '#1c0f08' : secondaryColor;
-                        ctx.fillText(char, dx * s, dy * s);
-                        if (bleed > 0) {
-                            ctx.fillStyle = 'rgba(54, 31, 20, 0.2)';
-                            ctx.fillText(char, dx * s + (Math.random() - 0.5) * bleed, dy * s + (Math.random() - 0.5) * bleed);
-                        }
-                    }
-                }
-
-                // 2. Main Character Face
-                ctx.fillStyle = primaryColor;
-                ctx.fillText(char, 0, 0);
-
-                // 3. Ink Bleed / Coffee Porous Bleed effect
-                if (bleed > 0) {
-                    ctx.save();
-                    ctx.globalAlpha = 0.35;
-                    ctx.fillStyle = secondaryColor;
-                    for (let b = 0; b < bleed; b++) {
-                        const bx = (Math.random() - 0.5) * (bleed * 1.5);
-                        const by = (Math.random() - 0.5) * (bleed * 1.5);
-                        ctx.fillText(char, bx, by);
-                    }
-                    ctx.restore();
-                }
-
-                ctx.restore();
-            });
-        }
-
-        // Procedural coffee rings
-        function drawProceduralCoffeeRings(count) {
-            ctx.save();
-            ctx.strokeStyle = 'rgba(89, 50, 28, 0.45)';
-            ctx.fillStyle = 'rgba(89, 50, 28, 0.08)';
-            for (let i = 0; i < count; i++) {
-                // Deterministic positioning based on count
-                const x = 150 + (i * 220) % (canvas.width - 250);
-                const y = 120 + (i * 140) % (canvas.height - 240);
-                const r = 50 + (i * 15) % 45;
-
-                ctx.beginPath();
-                ctx.arc(x, y, r, 0, Math.PI * 2);
-                ctx.lineWidth = Math.random() * 2.5 + 1.5;
-                ctx.stroke();
-
-                // Double concentric ring bleed
-                ctx.beginPath();
-                ctx.arc(x + (Math.random() - 0.5) * 4, y + (Math.random() - 0.5) * 4, r + Math.random() * 3, 0, Math.PI * 2);
-                ctx.lineWidth = Math.random() * 1 + 0.5;
-                ctx.stroke();
-
-                // Faint stain puddle inside
-                ctx.beginPath();
-                ctx.arc(x, y, r - 2, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Small ring drips
-                for (let d = 0; d < 3; d++) {
-                    const angle = Math.random() * Math.PI * 2;
-                    const dx = x + Math.cos(angle) * r;
-                    const dy = y + Math.sin(angle) * r;
-                    ctx.fillStyle = 'rgba(89, 50, 28, 0.5)';
-                    ctx.beginPath();
-                    ctx.arc(dx, dy, Math.random() * 3 + 1, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-            ctx.restore();
-        }
-
-        // Procedural coffee splatters
-        function drawProceduralSplatters(count) {
-            ctx.save();
-            for (let i = 0; i < count; i++) {
-                const seed = i * 13.5;
-                const x = (Math.sin(seed) * 0.5 + 0.5) * canvas.width;
-                const y = (Math.cos(seed * 0.8) * 0.5 + 0.5) * canvas.height;
-                const size = (Math.sin(seed * 2) * 0.5 + 0.5) * 6 + 1;
-
-                ctx.fillStyle = `rgba(64, 35, 18, ${Math.random() * 0.5 + 0.25})`;
-                ctx.beginPath();
-                ctx.arc(x, y, size, 0, Math.PI * 2);
-                ctx.fill();
-
-                // Tiny tails/drips for larger splatters
-                if (size > 4 && Math.random() > 0.4) {
-                    ctx.beginPath();
-                    ctx.moveTo(x, y);
-                    ctx.lineTo(x + (Math.random() - 0.3) * 6, y + Math.random() * 12 + 3);
-                    ctx.strokeStyle = `rgba(64, 35, 18, 0.4)`;
-                    ctx.lineWidth = size * 0.4;
-                    ctx.stroke();
-                }
-            }
-            ctx.restore();
-        }
-
-        // Draw manually added coffee stains
-        function drawManualStains() {
-            ctx.save();
-            manualStains.forEach(stain => {
-                if (stain.type === 'ring') {
-                    ctx.strokeStyle = `rgba(89, 50, 28, ${stain.opacity})`;
-                    ctx.fillStyle = `rgba(89, 50, 28, ${stain.opacity * 0.2})`;
-                    ctx.lineWidth = 2.5;
-                    ctx.beginPath();
-                    ctx.arc(stain.x, stain.y, stain.radius, 0, Math.PI * 2);
-                    ctx.stroke();
-                    ctx.fill();
-
-                    // Uneven outer rim
-                    ctx.lineWidth = 0.8;
-                    ctx.beginPath();
-                    ctx.arc(stain.x + 2, stain.y - 1, stain.radius + 2, 0, Math.PI * 2);
-                    ctx.stroke();
-                } else {
-                    ctx.fillStyle = `rgba(64, 35, 18, ${stain.opacity})`;
-                    ctx.beginPath();
-                    ctx.arc(stain.x, stain.y, stain.radius * 0.4, 0, Math.PI * 2);
-                    ctx.fill();
-                    // Micro satellite droplets
-                    for (let s = 0; s < 6; s++) {
-                        const ang = Math.random() * Math.PI * 2;
-                        const dist = Math.random() * stain.radius + 5;
-                        ctx.beginPath();
-                        ctx.arc(stain.x + Math.cos(ang) * dist, stain.y + Math.sin(ang) * dist, Math.random() * 3 + 1, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                }
-            });
-            ctx.restore();
-        }
-
-        function drawOverlyingBleedDrops() {
-            ctx.save();
-            ctx.fillStyle = 'rgba(54, 31, 20, 0.55)';
-            for (let i = 0; i < 12; i++) {
-                const x = canvas.width / 2 + (Math.random() - 0.5) * 600;
-                const y = canvas.height / 2 + (Math.random() - 0.5) * 150;
-                ctx.beginPath();
-                ctx.arc(x, y, Math.random() * 3 + 1, 0, Math.PI * 2);
-                ctx.fill();
-            }
-            ctx.restore();
-        }
-
-        // Download as PNG
-        function downloadCanvas(format) {
-            const link = document.createElement('a');
-            link.download = `70s_coffee_stain_typography_${Date.now()}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        }
-
-        // Download Specimen PDF / Sheet
-        function downloadSpecimen() {
-            // Generates a vintage Specimen Poster print view
-            const printCanvas = document.createElement('canvas');
-            printCanvas.width = 1200;
-            printCanvas.height = 1600;
-            const pctx = printCanvas.getContext('2d');
-
-            // Paper BG
-            pctx.fillStyle = '#fcf8f0';
-            pctx.fillRect(0, 0, 1200, 1600);
-
-            // Specimen borders
-            pctx.strokeStyle = '#22120b';
-            pctx.lineWidth = 4;
-            pctx.strokeRect(30, 30, 1140, 1540);
-            pctx.lineWidth = 1.5;
-            pctx.strokeRect(38, 38, 1124, 1524);
-
-            // Coffee rings & splashes on specimen sheet
-            pctx.strokeStyle = 'rgba(89, 50, 28, 0.35)';
-            pctx.beginPath();
-            pctx.arc(150, 250, 70, 0, Math.PI*2);
-            pctx.stroke();
-            pctx.beginPath();
-            pctx.arc(950, 1400, 90, 0, Math.PI*2);
-            pctx.stroke();
-
-            // Header text
-            pctx.fillStyle = '#22120b';
-            pctx.font = '900 18px "Space Grotesk", sans-serif';
-            pctx.fillText("TYPE SPECIMEN • LIBREOFFICE COMPATIBLE TTF DESIGN SYSTEM", 60, 80);
-
-            pctx.font = '900 48px "Pirata One", cursive';
-            pctx.fillText("THE 1970s COFFEE STAIN TYPE SYSTEM", 60, 140);
-
-            pctx.font = 'italic 16px "DM Sans", sans-serif';
-            pctx.fillText("Curated 70s Gothic & Heavy 'Black' Display Type Specimen Sheet", 60, 175);
-
-            pctx.lineWidth = 2;
-            pctx.beginPath();
-            pctx.moveTo(60, 200);
-            pctx.lineTo(1140, 200);
-            pctx.stroke();
-
-            // Render current Canvas into the specimen
-            pctx.drawImage(canvas, 100, 220, 1000, 700);
-
-            // Specimen character set at bottom
-            pctx.font = '900 24px "Space Grotesk", sans-serif';
-            pctx.fillText("FULL CHARACTER GLYPH SYSTEM (A–Z, 0–9)", 60, 960);
-
-            const fontName = document.getElementById('font-family').value;
-            pctx.font = `900 42px "${fontName}", serif`;
-            pctx.fillText("A B C D E F G H I J K L M", 60, 1030);
-            pctx.fillText("N O P Q R S T U V W X Y Z", 60, 1090);
-            pctx.fillText("0 1 2 3 4 5 6 7 8 9 & ? ! @", 60, 1150);
-
-            // Footer / details
-            pctx.font = '900 14px "DM Sans", sans-serif';
-            pctx.fillText("TYPOGRAPHIC WEIGHT: HEAVY BLACK • STYLE: 1970s GOTHIC REVIVAL & WOODBLOCK", 60, 1220);
-
-            // Download trigger
-            const link = document.createElement('a');
-            link.download = `70s_type_specimen_sheet_${fontName}.png`;
-            link.href = printCanvas.toDataURL('image/png');
-            link.click();
-        }
-
-        // Generate quick glyph reference preview strip
-        function generateGlyphs() {
-            const strip = document.getElementById('glyph-preview-strip');
-            strip.innerHTML = '';
-            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&!?'.split('');
-            chars.forEach(c => {
-                const div = document.createElement('div');
-                div.className = "bg-[#fcf8f0] p-1.5 border border-[#22120b]/30 rounded text-center cursor-pointer hover:bg-[#d95a2b] hover:text-white transition-all text-sm font-black";
-                div.innerText = c;
-                div.onclick = () => {
-                    document.getElementById('text-input').value = c;
-                    updateCanvas();
-                };
-                strip.appendChild(div);
-            });
-        }
-
-        generateGlyphs();
-        updateCanvas();
+        // Initialize Page
+        generateTilts();
+        updateCountBadge();
+        renderScatterWall();
+        renderSpotlight();
+        autoFetchFromWebsite();
     </script>
 </body>
 </html>
