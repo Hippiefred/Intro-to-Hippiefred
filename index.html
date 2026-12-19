@@ -1,15 +1,30 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Display One Picture</title>
+    <title>Full-Screen Scrollable Image</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: auto; /* Allows scrolling */
+        }
+
+        .fullscreen-image {
+            width: 100%;
+            height: auto;
+            position: fixed; /* Fixed positioning to cover the viewport */
+            top: 0;
+            left: 0;
+            z-index: -1; /* Places the image behind content (if any) */
+        }
+    </style>
 </head>
 <body>
-    <!-- Display a single image using the <img> tag -->
-    <img
-        src="hippiefred.jpg"
-        alt="Description of the image"
-        width="500"
-        height="300"
-    >
+    <!-- Your content (if any) goes here -->
+    <h1>Scroll to see the full image</h1>
+
+    <!-- The image -->
+    <img src="hippiefred.jpg" alt="Full-screen image" class="fullscreen-image">
 </body>
 </html>
